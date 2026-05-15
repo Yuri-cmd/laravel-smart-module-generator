@@ -1,0 +1,58 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\{{modelName}};
+use Illuminate\Http\Request;
+
+class {{modelName}}Controller extends Controller
+{
+    public function index()
+    {
+        ${{variableNamePlural}} = {{modelName}}::paginate(10);
+        return view('{{viewPath}}.index', compact('{{variableNamePlural}}'));
+    }
+
+    public function create()
+    {
+        return view('{{viewPath}}.create');
+    }
+
+    public function store(Request $request)
+    {
+        $validated = $request->validate([
+            {{validationRules}}
+        ]);
+
+        {{modelName}}::create($validated);
+
+        return redirect()->route('{{routePrefix}}.index')->with('success', '{{modelName}} created successfully.');
+    }
+
+    public function show({{modelName}} ${{variableName}})
+    {
+        return view('{{viewPath}}.show', compact('{{variableName}}'));
+    }
+
+    public function edit({{modelName}} ${{variableName}})
+    {
+        return view('{{viewPath}}.edit', compact('{{variableName}}'));
+    }
+
+    public function update(Request $request, {{modelName}} ${{variableName}})
+    {
+        $validated = $request->validate([
+            {{validationRules}}
+        ]);
+
+        ${{variableName}}->update($validated);
+
+        return redirect()->route('{{routePrefix}}.index')->with('success', '{{modelName}} updated successfully.');
+    }
+
+    public function destroy({{modelName}} ${{variableName}})
+    {
+        ${{variableName}}->delete();
+        return redirect()->route('{{routePrefix}}.index')->with('success', '{{modelName}} deleted successfully.');
+    }
+}

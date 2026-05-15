@@ -1,0 +1,66 @@
+{
+    "name": "laravel-smart-module-generator",
+    "displayName": "Laravel Smart Module Generator",
+    "description": "Intelligent CRUD module generator for Laravel. Detects your stack (Filament, Livewire, Inertia, Sanctum, Spatie) and generates Models, Migrations, Controllers, Requests, Factories, Seeders, and Blade views with Tailwind UI.",
+    "version": "0.1.0",
+    "publisher": "antigravity",
+    "icon": "images/icon.png",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/antigravity/laravel-smart-module-generator"
+    },
+    "keywords": [
+        "laravel",
+        "php",
+        "crud",
+        "generator",
+        "scaffold",
+        "filament",
+        "livewire",
+        "tailwind",
+        "module",
+        "artisan"
+    ],
+    "engines": {
+        "vscode": "^1.80.0"
+    },
+    "categories": [
+        "Snippets",
+        "Other"
+    ],
+    "activationEvents": [],
+    "main": "./out/extension.js",
+    "contributes": {
+        "commands": [
+            {
+                "command": "laravel-smart-module-generator.generateModule",
+                "title": "Laravel: Generate Smart Module",
+                "category": "Laravel"
+            }
+        ],
+        "menus": {
+            "commandPalette": [
+                {
+                    "command": "laravel-smart-module-generator.generateModule"
+                }
+            ]
+        }
+    },
+    "scripts": {
+        "vscode:prepublish": "npm run compile",
+        "compile": "tsc -p ./",
+        "watch": "tsc -watch -p ./",
+        "pretest": "npm run compile && npm run lint",
+        "lint": "eslint src --ext ts",
+        "test": "node ./out/test/runTest.js",
+        "package": "vsce package"
+    },
+    "devDependencies": {
+        "@types/vscode": "^1.80.0",
+        "@types/node": "16.x",
+        "@typescript-eslint/eslint-plugin": "^5.59.1",
+        "@typescript-eslint/parser": "^5.59.1",
+        "eslint": "^8.39.0",
+        "typescript": "^5.0.4"
+    }
+}

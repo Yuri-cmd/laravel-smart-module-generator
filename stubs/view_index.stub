@@ -1,0 +1,54 @@
+<x-app-layout>
+    <x-slot name="header">
+        <div class="flex justify-between items-center">
+            <h2 class="font-semibold text-xl text-gray-800 dark:text-gray-200 leading-tight">
+                {{ {{modelNamePlural}} }}
+            </h2>
+            <a href="{{ route('{{routePrefix}}.create') }}" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg transition">
+                + Add {{modelName}}
+            </a>
+        </div>
+    </x-slot>
+
+    <div class="py-12">
+        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
+            <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-sm sm:rounded-lg p-6">
+                
+                <!-- Search & Filters -->
+                <div class="mb-6 flex gap-4">
+                    <input type="text" placeholder="Search..." class="flex-1 border-gray-300 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm">
+                    <button class="bg-gray-200 dark:bg-gray-700 px-4 py-2 rounded-lg text-sm">Filters</button>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="border-b dark:border-gray-700">
+                                {{tableHeaders}}
+                                <th class="py-3 px-4 text-right">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach(${{variableNamePlural}} as ${{variableName}})
+                            <tr class="border-b dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700/50 transition">
+                                {{tableBody}}
+                                <td class="py-3 px-4 text-right flex justify-end gap-2">
+                                    <a href="{{ route('{{routePrefix}}.edit', ${{variableName}}) }}" class="text-indigo-600 hover:text-indigo-400">Edit</a>
+                                    <form action="{{ route('{{routePrefix}}.destroy', ${{variableName}}) }}" method="POST" onsubmit="return confirm('Are you sure?')">
+                                        @csrf @method('DELETE')
+                                        <button class="text-red-600 hover:text-red-400">Delete</button>
+                                    </form>
+                                </td>
+                            </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="mt-6">
+                    {{ ${{variableNamePlural}}->links() }}
+                </div>
+            </div>
+        </div>
+    </div>
+</x-app-layout>
