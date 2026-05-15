@@ -3,11 +3,10 @@
     "displayName": "Laravel Smart Module Generator",
     "description": "Intelligent CRUD module generator for Laravel. Detects your stack (Filament, Livewire, Inertia, Sanctum, Spatie) and generates Models, Migrations, Controllers, Requests, Factories, Seeders, and Blade views with Tailwind UI.",
     "version": "0.1.0",
-    "publisher": "antigravity",
-    "icon": "images/icon.png",
+    "publisher": "marroquinlabs",
     "repository": {
         "type": "git",
-        "url": "https://github.com/antigravity/laravel-smart-module-generator"
+        "url": "https://github.com/Yuri-cmd/laravel-smart-module-generator"
     },
     "keywords": [
         "laravel",

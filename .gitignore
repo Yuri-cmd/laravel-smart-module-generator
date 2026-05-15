@@ -24,3 +24,8 @@ Thumbs.db
 
 # Test results
 .vscode-test/
+
+
+#claude
+.claude/
+.antigravity/
